@@ -48,7 +48,7 @@ client.PushTaskAsync(path, data)
 client.DeleteTaskAsync(path)
 client.UpdateTaskAsync(path,data)
 ```
-####Set
+#### Set
 ```csharp
 
 var todo = new Todo {
@@ -58,7 +58,7 @@ var todo = new Todo {
 SetResponse response = _client.Set("todos/set", todo);
 Todo result = response.ResultAs<Todo>(); //The response will contain the data written
 ```
-####Push
+#### Push
 ```csharp
 
  var todo = new Todo {
@@ -68,13 +68,13 @@ Todo result = response.ResultAs<Todo>(); //The response will contain the data wr
 PushResponse response = _client.Push("todos/push", todo);
 response.Result.Name //The result will contain the child name of the new data that was added
 ```
-####Get
+#### Get
 ```csharp
 
  FirebaseResponse response = _client.Get("todos/set");
  Todo todo=response.ResultAs<Todo>(); //The response will contain the data being retreived
 ```
-####Update
+#### Update
 ```csharp
 var todo = new Todo {
                 name = "Execute UPDATE!",
@@ -84,13 +84,13 @@ var todo = new Todo {
 FirebaseResponse response = _client.Update("todos/set", todo);
 Todo todo = response.ResultAs<Todo>(); //The response will contain the data written
 ```
-####Delete
+#### Delete
 ```csharp
 
 DeleteResponse response = _client.Delete("todos"); //Deletes todos collection
 response.Success; //Delete success flag
 ```
-####PushTaskAsync
+#### PushTaskAsync
 ```csharp
 var todo = new Todo {
                 name = "Do your homework!",
