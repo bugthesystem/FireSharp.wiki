@@ -48,6 +48,17 @@ client.PushTaskAsync(path, data)
 client.DeleteTaskAsync(path)
 client.UpdateTaskAsync(path,data)
 ```
+
+#### Listen Streaming from the REST API
+```csharp
+
+EventStreamResponse response = await client.OnAsync("chat", (s, args,context) => {
+System.Console.WriteLine(args.Data);
+});
+
+//Call dispose to stop listening for events
+response.Dispose();
+```
 #### Set
 ```csharp
 
