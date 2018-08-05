@@ -49,7 +49,7 @@ client.DeleteTaskAsync(path)
 client.UpdateTaskAsync(path,data)
 ```
 
-#### Listen Streaming from the REST API
+#### Listen Streaming from the REST API (Takes 3 arguments)
 ```csharp
 
 EventStreamResponse response = await client.OnAsync("chat", (s, args,context) => {
